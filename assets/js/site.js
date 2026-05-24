@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v11";
+  const SITE_VERSION = "v12";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -21,6 +21,44 @@
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  const utilityBar = document.querySelector("[data-utility-bar]");
+  const utilityHit = document.querySelector("[data-utility-hit]");
+  let utilityHideTimer = null;
+
+  function showUtilityBar() {
+    if (!utilityBar) return;
+    window.clearTimeout(utilityHideTimer);
+    utilityBar.classList.remove("utility-bar--hidden");
+    utilityHit?.classList.remove("is-active");
+  }
+
+  function scheduleUtilityHide(delayMs = 1200) {
+    if (!utilityBar) return;
+    window.clearTimeout(utilityHideTimer);
+    utilityHideTimer = window.setTimeout(() => {
+      utilityBar.classList.add("utility-bar--hidden");
+      utilityHit?.classList.add("is-active");
+    }, delayMs);
+  }
+
+  if (utilityBar) {
+    window.setTimeout(() => scheduleUtilityHide(0), 5000);
+
+    utilityHit?.addEventListener("mouseenter", showUtilityBar);
+    utilityBar.addEventListener("mouseenter", showUtilityBar);
+    utilityBar.addEventListener("mouseleave", () => scheduleUtilityHide(800));
+
+    document.addEventListener(
+      "mousemove",
+      (event) => {
+        if (utilityBar.classList.contains("utility-bar--hidden") && event.clientY <= 18) {
+          showUtilityBar();
+        }
+      },
+      { passive: true }
+    );
+  }
 
   const services = [
     {
