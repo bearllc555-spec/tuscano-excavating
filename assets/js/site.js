@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v07";
+  const SITE_VERSION = "v08";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -144,6 +144,10 @@
     unsure.value = "unsure";
     unsure.textContent = "Not sure yet";
     serviceSelect.appendChild(unsure);
+    const other = document.createElement("option");
+    other.value = "other";
+    other.textContent = "Something else";
+    serviceSelect.appendChild(other);
   }
 
   const quoteForm = document.querySelector(".quote-form");
