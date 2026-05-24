@@ -11,7 +11,7 @@ Saved for site build. Do not ship to production until Anthony approves copy.
 | **Equipment** | Autocar dump truck (grey cab, red hubs/bumper, black dump bed); CAT excavator |
 | **Address** | 460 Main St, Little Falls, NJ 07424 |
 | **Phone** | (973) 256-6497 |
-| **Phone (tel link)** | `tel:+19732566497` |
+| **Years in business** | 50 (site copy uses “Since 1976” eyebrow — confirm founding year with Frank) |
 
 ## Maps / directions
 
