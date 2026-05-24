@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v08";
+  const SITE_VERSION = "v09";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -131,24 +131,6 @@
   phoneInput?.addEventListener("input", (event) => {
     event.target.value = formatPhoneInput(event.target.value);
   });
-
-  const serviceSelect = document.querySelector('.quote-form [name="service"]');
-  if (serviceSelect) {
-    services.forEach((svc) => {
-      const option = document.createElement("option");
-      option.value = svc.id;
-      option.textContent = svc.title;
-      serviceSelect.appendChild(option);
-    });
-    const unsure = document.createElement("option");
-    unsure.value = "unsure";
-    unsure.textContent = "Not sure yet";
-    serviceSelect.appendChild(unsure);
-    const other = document.createElement("option");
-    other.value = "other";
-    other.textContent = "Something else";
-    serviceSelect.appendChild(other);
-  }
 
   const quoteForm = document.querySelector(".quote-form");
   quoteForm?.addEventListener("submit", (event) => {

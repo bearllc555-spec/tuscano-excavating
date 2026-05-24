@@ -755,9 +755,18 @@ button {
   padding: 0.8rem 0.9rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 0.35rem;
-  background: rgba(255, 255, 255, 0.06);
+  background: #2a3038;
   color: var(--white);
   font: inherit;
+}
+
+.quote-form select option {
+  color: var(--ink);
+  background: var(--card);
+}
+
+.quote-form select:invalid {
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .quote-form input:focus,
