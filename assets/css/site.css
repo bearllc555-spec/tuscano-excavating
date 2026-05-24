@@ -748,8 +748,26 @@ button {
   color: rgba(255, 255, 255, 0.72);
 }
 
+.quote-form select {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.35rem;
+  font: inherit;
+  background: #5a6270;
+  color: var(--white);
+}
+
+.quote-form select option {
+  color: var(--ink);
+  background: #d8dce2;
+}
+
+.quote-form select:invalid {
+  color: rgba(255, 255, 255, 0.72);
+}
+
 .quote-form input,
-.quote-form select,
 .quote-form textarea {
   width: 100%;
   padding: 0.8rem 0.9rem;
@@ -758,15 +776,6 @@ button {
   background: #2a3038;
   color: var(--white);
   font: inherit;
-}
-
-.quote-form select option {
-  color: var(--ink);
-  background: var(--card);
-}
-
-.quote-form select:invalid {
-  color: rgba(255, 255, 255, 0.55);
 }
 
 .quote-form input:focus,
