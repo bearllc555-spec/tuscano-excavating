@@ -544,6 +544,31 @@ button {
   margin-top: 0.35rem;
 }
 
+.explainer-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.explainer-photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+}
+
+.explainer-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (min-width: 960px) {
+  .explainer-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
 .service-card__desc {
   margin: 0.35rem 0 0;
   font-size: 0.82rem;

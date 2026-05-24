@@ -27,35 +27,23 @@ Saved for site build. Do not ship to production until Anthony approves copy.
 
 `C:\Users\thede\OneDrive\Documents\001 998webdesigns.com\Frank-Tuscano\images`
 
-### Root — truck / job-site photos (AI-enhanced, ~3 MB each)
+### `webdesign/` — synced to repo (v06)
 
-| File | Notes |
-|---|---|
-| `002`–`006`, `008`–`010` | Sunset/dusk action shots — CAT loading Autocar, trenching, residential job sites |
-| `Frank-Tuncano-001.mp4`, `002.mp4` | Short truck/excavator clips |
-
-**Hero picks:** `002` (dramatic load-in at dusk), `005` (trenching + PVC pipe), `009` (truck portrait, lights on).
-
-### `orginals/` — pre-enhance JPGs
-
-`tucano-truck-001.jpg` through `004.jpg`
-
-### `New folder/`
-
-| File | Notes |
-|---|---|
-| `001-frank-tucano-truck.jpeg` | Same load-in scene as 002 (daylight variant) |
-| `Enhance_the_look_of_this_*` | Two enhanced truck portraits |
-| `pile_of_dirt_in_the_*` | **Best logo/color reference** — daylight Autocar, door shows F TUSCANO + EXCAVATING + LITTLE FALLS, NJ + phone |
-
-### `vids/`
-
-`Frank-Tuncano-001.mp4` through `004.mp4`
-
-### `Inspiration Designs/`
-
-- `excavating-original.mp4` — screen recording of **JD Excavation** site (layout reference: blue header, phone CTA, service grid, hero slider)
-- `Screenshot 2026-05-24 *.png` — frames from that reference (services grid, “20 years” band, etc.)
+| Repo file | Source | Use on site |
+|---|---|---|
+| `sewer-lines.jpeg` | `0010-frank-tucano-truck-sewer-lines.jpeg` | Sewer/mains service card + hero tab |
+| `water-main.jpeg` | `005-frank-tucano-truck-water-main.jpeg` | Mains explainer photo |
+| `sewer-lines-sunset.jpeg` | `008-frank-tucano-truck-sewer-lines.jpeg` | Gallery |
+| `residential-excavating-01.png` | `residential excavating-01.png` | Residential card + split CTA |
+| `residential-excavating-02.png` | `residential excavating-02.png` | Gallery |
+| `demolition-01.png` | `demolition.-01.png` | Demolition card + hero tab |
+| `snow-removal-01.png` | `snow-removal-001.png` | Snow service card |
+| `snow-removal-02.png` | `snow-removal-002.png` | Snow hero tab + split CTA |
+| `hero-dusk-load.jpeg` | `002-frank-tucano-truck.jpeg` | Video poster |
+| `truck-portrait.jpeg` | `009-frank-tucano-truck.jpeg` | Gallery |
+| `truck-industrial-yard.png` | `Gemini_Generated_Image_*` | Spare / future use |
+| `hero.mp4` | `Frank-Tuncano-001.mp4` | Hero video (excavation tabs) |
+| `snow-plowing.mp4` | `Snowplowing-Frank-Tuncano-002.mp4` | Hero video (snow tab) |
 
 ### Brand colors (from truck)
 

@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v05";
+  const SITE_VERSION = "v06";
 
   document.querySelectorAll("[data-version]").forEach((el) => {
     el.textContent = SITE_VERSION;
@@ -19,7 +19,7 @@
       label: "Sewer & mains",
       title: "Mains & sewer lines",
       sub: "Water mains and sewer laterals run underground from the street to your property. We excavate for repairs, replacements, and new hookups.",
-      image: "/assets/images/service-trenching.jpeg",
+      image: "/assets/images/sewer-lines.jpeg",
       video: "/assets/video/hero.mp4",
     },
     {
@@ -27,15 +27,15 @@
       label: "Residential",
       title: "Residential excavating",
       sub: "Foundations, additions, drainage, and yard work — done carefully around homes, driveways, and landscaping in North Jersey.",
-      image: "/assets/images/service-excavation.jpeg",
-      video: "/assets/video/hero-alt.mp4",
+      image: "/assets/images/residential-excavating-01.png",
+      video: "/assets/video/hero.mp4",
     },
     {
       id: "demolition",
       label: "Demolition",
       title: "Demolition & removal",
       sub: "Tear-out, structure removal, and haul-off — site cleared and ready for what comes next.",
-      image: "/assets/images/service-hauling.jpeg",
+      image: "/assets/images/demolition-01.png",
       video: "/assets/video/hero.mp4",
     },
     {
@@ -43,8 +43,8 @@
       label: "Snow plowing",
       title: "Commercial snow plowing",
       sub: "Keep your lot, storefront, or commercial property clear all winter — reliable coverage when the forecast turns.",
-      image: "/assets/images/hero-truck.jpeg",
-      video: "/assets/video/hero-alt.mp4",
+      image: "/assets/images/snow-removal-02.png",
+      video: "/assets/video/snow-plowing.mp4",
     },
   ];
 
