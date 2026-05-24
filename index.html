@@ -3,52 +3,362 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tuscano Excavating — site in progress</title>
+    <title>Frank Tuscano Excavation | Little Falls, NJ</title>
     <meta
       name="description"
-      content="Tuscano Excavating — excavation and site work. New website coming soon."
+      content="Frank Tuscano Excavation — excavation, dirt hauling, trenching, and site prep in Little Falls and North Jersey. Call (973) 256-6497."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/assets/css/site.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="/">
-        <span>Tuscano Excavating</span>
-        <span class="version-pill" id="site-version">v01</span>
-      </a>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="utility-bar">
+      <div class="utility-bar__inner">
+        <p>Excavation · Dirt hauling · Trenching · Site prep · Little Falls, NJ</p>
+        <nav class="utility-bar__nav" aria-label="Secondary">
+          <a href="#services">Services</a>
+          <a href="#experience">Projects</a>
+          <a href="#why">About</a>
+          <a href="#quote">Contact</a>
+        </nav>
+      </div>
+    </div>
+
+    <header class="site-header" data-header>
+      <div class="site-header__inner">
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true">FT</span>
+          <span class="brand__text">
+            <span class="brand__name">Frank Tuscano</span>
+            <span class="brand__loc">Excavation · Little Falls, NJ</span>
+          </span>
+          <span class="version-pill" data-version>v02</span>
+        </a>
+        <div class="header-cta">
+          <p class="header-cta__label">Tell us what you need moved</p>
+          <a class="header-cta__phone" href="tel:+19732566497">(973) 256-6497</a>
+        </div>
+      </div>
     </header>
 
-    <main class="hero">
-      <p class="eyebrow">Dev sandbox</p>
-      <h1>Excavation website — design from scratch.</h1>
-      <p>
-        This Cloudflare Pages project is the working canvas for the Tuscano Excavating site.
-        Content, layout, and branding ship here first on the <code>dev</code> branch.
-      </p>
-      <div class="status-card">
-        <p>
-          <strong>Status:</strong> placeholder live. Next pass — hero, services, service area,
-          project gallery, and contact / quote flow.
-        </p>
+    <main id="main">
+      <section class="hero" aria-label="Featured services">
+        <div class="hero__media" aria-hidden="true">
+          <div class="hero__poster" data-hero-poster></div>
+          <video
+            class="hero__video"
+            data-hero-video
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="/assets/images/hero-poster.jpeg"
+          >
+            <source src="/assets/video/hero.mp4" type="video/mp4" />
+          </video>
+          <div class="hero__shade"></div>
+        </div>
+
+        <div class="hero__tabs-wrap">
+          <div class="hero__tabs" role="tablist" aria-label="Services">
+            <button
+              type="button"
+              class="hero-tab is-active"
+              role="tab"
+              aria-selected="true"
+              data-service-tab="excavation"
+            >
+              Excavation
+            </button>
+            <button
+              type="button"
+              class="hero-tab"
+              role="tab"
+              aria-selected="false"
+              data-service-tab="hauling"
+            >
+              Dirt hauling
+            </button>
+            <button
+              type="button"
+              class="hero-tab"
+              role="tab"
+              aria-selected="false"
+              data-service-tab="trenching"
+            >
+              Trenching
+            </button>
+            <button
+              type="button"
+              class="hero-tab"
+              role="tab"
+              aria-selected="false"
+              data-service-tab="site-prep"
+            >
+              Site prep
+            </button>
+            <button type="button" class="hero__quote-tab" data-quote-trigger>
+              Get a free quote
+            </button>
+          </div>
+        </div>
+
+        <div class="hero__content">
+          <p class="hero__eyebrow">Family-run · North Jersey</p>
+          <h1 class="hero__title" data-hero-title>Excavation</h1>
+          <p class="hero__sub" data-hero-sub>
+            Frank Tuscano Excavation — precision digging, foundations, and site work in Little
+            Falls and North Jersey.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="tel:+19732566497">Call now</a>
+            <a class="btn btn--ghost" href="#services">View services</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>Autocar fleet</span><span>CAT excavators</span><span>Residential</span
+            ><span>Commercial</span><span>Little Falls, NJ</span><span>Licensed &amp; insured</span
+            ><span>Free estimates</span>
+          </div>
+          <div class="marquee__group">
+            <span>Autocar fleet</span><span>CAT excavators</span><span>Residential</span
+            ><span>Commercial</span><span>Little Falls, NJ</span><span>Licensed &amp; insured</span
+            ><span>Free estimates</span>
+          </div>
+        </div>
       </div>
+
+      <section class="section" id="services">
+        <div class="section__inner" data-reveal>
+          <p class="section__eyebrow">What we do</p>
+          <h2 class="section__title">Professional site services</h2>
+          <p class="section__lead">
+            From the first bucket to the last haul — excavation, trucking, trenching, and grading
+            with equipment that shows up clean and crews that know the job.
+          </p>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <img src="/assets/images/service-excavation.jpeg" alt="CAT excavator trenching at a residential job site" loading="lazy" />
+              <div class="service-card__shade"></div>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Excavation</h3>
+                <a class="service-card__link" href="#quote">Request a quote →</a>
+              </div>
+            </article>
+            <article class="service-card">
+              <img src="/assets/images/service-hauling.jpeg" alt="Autocar dump truck loaded at dusk" loading="lazy" />
+              <div class="service-card__shade"></div>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Dirt hauling</h3>
+                <a class="service-card__link" href="#quote">Request a quote →</a>
+              </div>
+            </article>
+            <article class="service-card">
+              <img src="/assets/images/service-trenching.jpeg" alt="Utility trench work with PVC pipe on site" loading="lazy" />
+              <div class="service-card__shade"></div>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Trenching</h3>
+                <a class="service-card__link" href="#quote">Request a quote →</a>
+              </div>
+            </article>
+            <article class="service-card">
+              <img src="/assets/images/gallery-02.jpeg" alt="Excavator and dump truck on a graded lot" loading="lazy" />
+              <div class="service-card__shade"></div>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Site prep</h3>
+                <a class="service-card__link" href="#quote">Request a quote →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section experience" id="experience">
+        <div class="experience__watermark" aria-hidden="true">Tuscano</div>
+        <div class="section__inner experience__copy" data-reveal>
+          <p class="section__eyebrow">On the job</p>
+          <h2 class="section__title">Built for North Jersey dirt</h2>
+          <p class="section__lead" style="margin-inline: auto">
+            Real equipment. Real crews. The Autocar and CAT on your site are the same machines in
+            these photos — not stock art.
+          </p>
+
+          <div class="gallery-stack" aria-label="Project gallery">
+            <figure class="gallery-card" style="--tilt: -7deg">
+              <img src="/assets/images/gallery-01.jpeg" alt="Excavator loading a Tuscano dump truck at sunset" loading="lazy" />
+            </figure>
+            <figure class="gallery-card" style="--tilt: 4deg">
+              <img src="/assets/images/hero-truck.jpeg" alt="Tuscano Autocar truck with headlights on at the yard" loading="lazy" />
+            </figure>
+            <figure class="gallery-card" style="--tilt: -3deg">
+              <img src="/assets/images/gallery-03.jpeg" alt="Excavation work beside a residential property" loading="lazy" />
+            </figure>
+          </div>
+
+          <div style="text-align: center; margin-top: 2rem">
+            <a class="btn btn--primary" href="#quote">Get a free quote</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="why">
+        <div class="section__inner" data-reveal>
+          <p class="section__eyebrow">Why Tuscano</p>
+          <h2 class="section__title">Why choose Frank Tuscano Excavation?</h2>
+
+          <div class="why-grid">
+            <article class="why-card">
+              <p class="why-card__num">01</p>
+              <h3 class="why-card__title">Equipment you can trust</h3>
+              <p>
+                Maintained Autocar trucks and CAT iron — staged clean, run hard, and ready when
+                your schedule says go.
+              </p>
+            </article>
+            <article class="why-card">
+              <p class="why-card__num">02</p>
+              <h3 class="why-card__title">Local &amp; responsive</h3>
+              <p>
+                Based at 460 Main St in Little Falls. When you call, you reach the people who run
+                the job — not a call center.
+              </p>
+            </article>
+            <article class="why-card">
+              <p class="why-card__num">03</p>
+              <h3 class="why-card__title">One crew, full scope</h3>
+              <p>
+                Dig, trench, grade, and haul without juggling subs. Fewer handoffs, fewer delays,
+                one invoice.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__inner" data-reveal>
+          <p class="section__eyebrow">Start your project</p>
+          <h2 class="section__title">Start your next job with Tuscano</h2>
+
+          <div class="split-cta">
+            <article class="split-panel">
+              <img src="/assets/images/service-excavation.jpeg" alt="" loading="lazy" />
+              <div class="split-panel__shade"></div>
+              <div class="split-panel__body">
+                <h3>Begin with expert excavation contractors</h3>
+                <a class="btn btn--primary" href="#quote">Get a free quote</a>
+              </div>
+            </article>
+            <article class="split-panel">
+              <img src="/assets/images/hero-truck.jpeg" alt="" loading="lazy" />
+              <div class="split-panel__shade"></div>
+              <div class="split-panel__body">
+                <h3>Need hauling today? Call the yard direct</h3>
+                <a class="btn btn--primary" href="tel:+19732566497">(973) 256-6497</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section quote-section" id="quote">
+        <div class="section__inner" data-reveal>
+          <p class="section__eyebrow">Contact</p>
+          <h2 class="section__title" style="color: #fff">Request a quote</h2>
+          <p class="section__lead" style="color: rgba(255,255,255,0.72)">
+            Tell us about the site — we'll follow up fast. Prefer the phone? Call anytime.
+          </p>
+
+          <div class="quote-grid">
+            <form class="quote-form" action="#" method="post">
+              <label>
+                Your name
+                <input type="text" name="name" autocomplete="name" required />
+              </label>
+              <label>
+                Phone
+                <input type="tel" name="phone" autocomplete="tel" required />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" autocomplete="email" />
+              </label>
+              <label>
+                Service needed
+                <select name="service">
+                  <option value="">Select a service</option>
+                  <option>Excavation</option>
+                  <option>Dirt hauling</option>
+                  <option>Trenching &amp; utilities</option>
+                  <option>Site prep &amp; grading</option>
+                  <option>Not sure yet</option>
+                </select>
+              </label>
+              <label>
+                Job details
+                <textarea name="message" rows="4" placeholder="Address, timeline, scope…"></textarea>
+              </label>
+              <button class="btn btn--primary" type="submit">Send request</button>
+            </form>
+
+            <aside class="quote-aside">
+              <h3>Frank Tuscano Excavation</h3>
+              <address>
+                460 Main St<br />
+                Little Falls, NJ 07424
+              </address>
+              <p>
+                <a href="tel:+19732566497">(973) 256-6497</a>
+              </p>
+              <p>
+                <a
+                  href="https://maps.google.com/?q=460+Main+St,+Little+Falls,+NJ+07424"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Get directions →</a
+                >
+              </p>
+              <div class="map-wrap">
+                <iframe
+                  title="Frank Tuscano Excavation on Google Maps"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=460+Main+St,+Little+Falls,+NJ+07424&amp;output=embed&amp;z=14"
+                ></iframe>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand" href="/">
-        <span>Tuscano Excavating</span>
-        <span class="version-pill">v01</span>
-      </a>
+      <div class="site-footer__inner">
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true">FT</span>
+          <span class="brand__text">
+            <span class="brand__name">Frank Tuscano</span>
+            <span class="brand__loc">Excavation · Trucking</span>
+          </span>
+          <span class="version-pill" data-version>v02</span>
+        </a>
+        <p>460 Main St, Little Falls, NJ · <a href="tel:+19732566497">(973) 256-6497</a></p>
+      </div>
     </footer>
 
-    <script>
-      window.SITE_VERSION = "v01";
-    </script>
+    <script src="/assets/js/site.js" defer></script>
   </body>
 </html>
