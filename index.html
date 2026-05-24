@@ -341,7 +341,15 @@
               </label>
               <label>
                 Phone
-                <input type="tel" name="phone" autocomplete="tel" required />
+                <input
+                  type="tel"
+                  name="phone"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  placeholder="(973) 555-0100"
+                  maxlength="14"
+                  required
+                />
               </label>
               <label>
                 Email
@@ -349,13 +357,8 @@
               </label>
               <label>
                 Service needed
-                <select name="service">
+                <select name="service" required>
                   <option value="">Select a service</option>
-                  <option>Mains &amp; sewer lines</option>
-                  <option>Residential excavating</option>
-                  <option>Demolition &amp; removal</option>
-                  <option>Commercial snow plowing</option>
-                  <option>Not sure yet</option>
                 </select>
               </label>
               <label>

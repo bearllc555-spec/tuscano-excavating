@@ -1,5 +1,14 @@
 (function () {
-  const SITE_VERSION = "v06";
+  const SITE_VERSION = "v07";
+
+  /** Format partial or full US phone input as (XXX) XXX-XXXX */
+  function formatPhoneInput(raw) {
+    const digits = raw.replace(/\D/g, "").slice(0, 10);
+    if (digits.length === 0) return "";
+    if (digits.length <= 3) return `(${digits}`;
+    if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+    return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  }
 
   document.querySelectorAll("[data-version]").forEach((el) => {
     el.textContent = SITE_VERSION;
@@ -112,9 +121,30 @@
 
   document.querySelectorAll("[data-quote-trigger]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      const serviceSelect = document.querySelector('.quote-form [name="service"]');
+      if (serviceSelect && activeId) serviceSelect.value = activeId;
       document.querySelector("#quote")?.scrollIntoView({ behavior: "smooth" });
     });
   });
+
+  const phoneInput = document.querySelector('.quote-form [name="phone"]');
+  phoneInput?.addEventListener("input", (event) => {
+    event.target.value = formatPhoneInput(event.target.value);
+  });
+
+  const serviceSelect = document.querySelector('.quote-form [name="service"]');
+  if (serviceSelect) {
+    services.forEach((svc) => {
+      const option = document.createElement("option");
+      option.value = svc.id;
+      option.textContent = svc.title;
+      serviceSelect.appendChild(option);
+    });
+    const unsure = document.createElement("option");
+    unsure.value = "unsure";
+    unsure.textContent = "Not sure yet";
+    serviceSelect.appendChild(unsure);
+  }
 
   const quoteForm = document.querySelector(".quote-form");
   quoteForm?.addEventListener("submit", (event) => {
