@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v04";
+  const SITE_VERSION = "v05";
 
   document.querySelectorAll("[data-version]").forEach((el) => {
     el.textContent = SITE_VERSION;

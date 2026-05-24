@@ -770,19 +770,20 @@ button {
   font-weight: 600;
 }
 
-.map-wrap {
-  margin-top: 2rem;
-  overflow: hidden;
-  border-radius: 0.65rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+.map-band {
+  width: 100%;
+  margin: 0;
+  line-height: 0;
+  border-top: 1px solid var(--line);
+  background: #e8e4dc;
 }
 
-.map-wrap iframe {
+.map-band iframe {
   display: block;
   width: 100%;
-  height: 16rem;
+  height: clamp(11rem, 24vw, 16rem);
   border: 0;
-  filter: grayscale(100%) contrast(1.05);
+  filter: grayscale(100%) contrast(1.08);
 }
 
 .site-footer {
@@ -853,9 +854,5 @@ button {
   .quote-grid {
     grid-template-columns: 1.1fr 0.9fr;
     align-items: start;
-  }
-
-  .map-wrap iframe {
-    height: 20rem;
   }
 }
