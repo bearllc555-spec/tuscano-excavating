@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v22";
+  const SITE_VERSION = "v23";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -81,8 +81,7 @@
 
   let activeId = "sewer-mains";
   const ROTATE_MS = 4000;
-  const AUTO_LOOPS = 2;
-  const MAX_AUTO_ROTATIONS = AUTO_LOOPS * services.length - 1;
+  const MAX_AUTO_ROTATIONS = services.length - 1;
   let rotateTimer = null;
   let autoRotations = 0;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -177,7 +176,7 @@
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       setService(tab.dataset.serviceTab);
-      scheduleRotation();
+      if (!autoRotationDone()) scheduleRotation();
     });
   });
 
