@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v23";
+  const SITE_VERSION = "v24";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -205,11 +205,107 @@
 
   document.querySelectorAll("[data-quote-trigger]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const serviceSelect = document.querySelector('.quote-form [name="service"]');
-      if (serviceSelect && activeId) serviceSelect.value = activeId;
+      if (activeId) setServiceSelectValue(activeId);
       document.querySelector("#quote")?.scrollIntoView({ behavior: "smooth" });
     });
   });
+
+  const serviceSelectRoot = document.querySelector("[data-service-select]");
+  const serviceNative = serviceSelectRoot?.querySelector(".service-select__native");
+  const serviceTrigger = serviceSelectRoot?.querySelector("[data-service-trigger]");
+  const serviceLabel = serviceSelectRoot?.querySelector("[data-service-label]");
+  const serviceList = serviceSelectRoot?.querySelector("[data-service-list]");
+  let serviceOptions = [];
+  let focusedOptionIndex = -1;
+
+  function closeServiceList() {
+    if (!serviceList || !serviceTrigger) return;
+    serviceList.hidden = true;
+    serviceTrigger.setAttribute("aria-expanded", "false");
+    focusedOptionIndex = -1;
+    serviceOptions.forEach((option) => option.classList.remove("is-focused"));
+  }
+
+  function openServiceList() {
+    if (!serviceList || !serviceTrigger) return;
+    serviceList.hidden = false;
+    serviceTrigger.setAttribute("aria-expanded", "true");
+  }
+
+  function syncServiceSelectUi() {
+    if (!serviceNative || !serviceLabel || !serviceTrigger) return;
+    const selected = serviceNative.options[serviceNative.selectedIndex];
+    const hasValue = Boolean(serviceNative.value);
+    serviceLabel.textContent = selected?.textContent || "Select a service";
+    serviceTrigger.classList.toggle("is-placeholder", !hasValue);
+    serviceOptions.forEach((optionEl) => {
+      const selectedState = optionEl.dataset.value === serviceNative.value;
+      optionEl.setAttribute("aria-selected", selectedState ? "true" : "false");
+    });
+  }
+
+  function setServiceSelectValue(value) {
+    if (!serviceNative) return;
+    serviceNative.value = value;
+    syncServiceSelectUi();
+    closeServiceList();
+  }
+
+  if (serviceNative && serviceTrigger && serviceList && serviceLabel) {
+    serviceOptions = Array.from(serviceNative.options)
+      .filter((option) => option.value)
+      .map((option) => {
+        const item = document.createElement("li");
+        item.className = "service-select__option";
+        item.dataset.value = option.value;
+        item.textContent = option.textContent;
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", "false");
+        item.addEventListener("click", () => setServiceSelectValue(option.value));
+        serviceList.appendChild(item);
+        return item;
+      });
+
+    serviceTrigger.addEventListener("click", () => {
+      if (serviceList.hidden) openServiceList();
+      else closeServiceList();
+    });
+
+    serviceTrigger.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        if (serviceList.hidden) openServiceList();
+        focusedOptionIndex = Math.min(focusedOptionIndex + 1, serviceOptions.length - 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        if (serviceList.hidden) openServiceList();
+        focusedOptionIndex = Math.max(focusedOptionIndex - 1, 0);
+      } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (serviceList.hidden) {
+          openServiceList();
+          return;
+        }
+        if (focusedOptionIndex >= 0) {
+          setServiceSelectValue(serviceOptions[focusedOptionIndex].dataset.value);
+        }
+      } else if (event.key === "Escape") {
+        closeServiceList();
+      } else {
+        return;
+      }
+
+      serviceOptions.forEach((option, index) => {
+        option.classList.toggle("is-focused", index === focusedOptionIndex);
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!serviceSelectRoot?.contains(event.target)) closeServiceList();
+    });
+
+    syncServiceSelectUi();
+  }
 
   const phoneInput = document.querySelector('.quote-form [name="phone"]');
   phoneInput?.addEventListener("input", (event) => {

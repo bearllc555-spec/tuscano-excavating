@@ -737,7 +737,6 @@ button {
 }
 
 .quote-form input,
-.quote-form select,
 .quote-form textarea {
   width: 100%;
   padding: 0.8rem 0.9rem;
@@ -748,17 +747,103 @@ button {
   color: var(--white);
 }
 
-.quote-form select option {
-  color: var(--ink);
-  background: var(--card);
+.service-select {
+  position: relative;
+  display: block;
 }
 
-.quote-form select:invalid {
-  color: rgba(255, 255, 255, 0.55);
+.service-select__native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.service-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.35rem;
+  background: #5a6270;
+  color: var(--white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.service-select__trigger.is-placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.service-select__trigger:focus-visible {
+  outline: 2px solid rgba(196, 30, 36, 0.55);
+  outline-offset: 0;
+}
+
+.service-select__trigger[aria-expanded="true"] {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.service-select__chevron {
+  flex-shrink: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid rgba(255, 255, 255, 0.72);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.72);
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.2s ease;
+}
+
+.service-select__trigger[aria-expanded="true"] .service-select__chevron {
+  transform: rotate(225deg) translateY(1px);
+}
+
+.service-select__list {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.35rem;
+  background: #5a6270;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  max-height: 14rem;
+  overflow-y: auto;
+}
+
+.service-select__list[hidden] {
+  display: none;
+}
+
+.service-select__option {
+  padding: 0.7rem 0.9rem;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.service-select__option:hover,
+.service-select__option.is-focused {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.service-select__option[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .quote-form input:focus,
-.quote-form select:focus,
 .quote-form textarea:focus {
   outline: 2px solid rgba(196, 30, 36, 0.55);
   border-color: transparent;

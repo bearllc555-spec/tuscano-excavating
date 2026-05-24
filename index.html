@@ -364,14 +364,27 @@
               </label>
               <label>
                 Service needed
-                <select name="service" required>
-                  <option value="">Select a service</option>
-                  <option value="sewer-mains">Mains &amp; sewer lines</option>
-                  <option value="residential">Residential excavating</option>
-                  <option value="demolition">Demolition &amp; removal</option>
-                  <option value="snow">Commercial snow plowing</option>
-                  <option value="other">Something else.</option>
-                </select>
+                <span class="service-select" data-service-select>
+                  <select name="service" required class="service-select__native">
+                    <option value="">Select a service</option>
+                    <option value="sewer-mains">Mains &amp; sewer lines</option>
+                    <option value="residential">Residential excavating</option>
+                    <option value="demolition">Demolition &amp; removal</option>
+                    <option value="snow">Commercial snow plowing</option>
+                    <option value="other">Something else.</option>
+                  </select>
+                  <button
+                    type="button"
+                    class="service-select__trigger is-placeholder"
+                    data-service-trigger
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span data-service-label>Select a service</span>
+                    <span class="service-select__chevron" aria-hidden="true"></span>
+                  </button>
+                  <ul class="service-select__list" data-service-list role="listbox" hidden></ul>
+                </span>
               </label>
               <label>
                 Job details
