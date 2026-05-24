@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v19";
+  const SITE_VERSION = "v20";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -74,6 +74,29 @@
   const tabs = document.querySelectorAll("[data-service-tab]");
 
   let activeId = "sewer-mains";
+  const ROTATE_MS = 4000;
+  let rotateTimer = null;
+  let heroInView = true;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function getNextServiceId(currentId) {
+    const idx = services.findIndex((s) => s.id === currentId);
+    return services[(idx + 1) % services.length].id;
+  }
+
+  function stopRotation() {
+    window.clearTimeout(rotateTimer);
+    rotateTimer = null;
+  }
+
+  function scheduleRotation() {
+    if (reduceMotion || document.hidden || !heroInView) return;
+    stopRotation();
+    rotateTimer = window.setTimeout(() => {
+      setService(getNextServiceId(activeId));
+      scheduleRotation();
+    }, ROTATE_MS);
+  }
 
   function setService(id) {
     const svc = services.find((s) => s.id === id);
@@ -106,10 +129,31 @@
   }
 
   tabs.forEach((tab) => {
-    tab.addEventListener("click", () => setService(tab.dataset.serviceTab));
+    tab.addEventListener("click", () => {
+      setService(tab.dataset.serviceTab);
+      scheduleRotation();
+    });
   });
 
   setService(activeId);
+  scheduleRotation();
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopRotation();
+    else scheduleRotation();
+  });
+
+  if (hero && "IntersectionObserver" in window) {
+    const heroIo = new IntersectionObserver(
+      ([entry]) => {
+        heroInView = entry.isIntersecting;
+        if (heroInView) scheduleRotation();
+        else stopRotation();
+      },
+      { threshold: 0.2 }
+    );
+    heroIo.observe(hero);
+  }
 
   const revealEls = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window) {
