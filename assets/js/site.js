@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v02";
+  const SITE_VERSION = "v03";
 
   document.querySelectorAll("[data-version]").forEach((el) => {
     el.textContent = SITE_VERSION;
@@ -15,35 +15,35 @@
 
   const services = [
     {
-      id: "excavation",
-      label: "Excavation",
-      title: "Excavation",
-      sub: "Frank Tuscano Excavation — precision digging, foundations, and site work in Little Falls and North Jersey.",
-      image: "/assets/images/service-excavation.jpeg",
-      video: "/assets/video/hero.mp4",
-    },
-    {
-      id: "hauling",
-      label: "Dirt hauling",
-      title: "Dirt hauling",
-      sub: "Autocar fleet on call — load, haul, and clear so your job stays on schedule.",
-      image: "/assets/images/service-hauling.jpeg",
-      video: "/assets/video/hero-alt.mp4",
-    },
-    {
-      id: "trenching",
-      label: "Trenching",
-      title: "Trenching & utilities",
-      sub: "Deep trench work for sewer, water, and utility runs — residential and commercial.",
+      id: "sewer-mains",
+      label: "Sewer & mains",
+      title: "Mains & sewer lines",
+      sub: "Water mains and sewer laterals run underground from the street to your property. We excavate for repairs, replacements, and new hookups.",
       image: "/assets/images/service-trenching.jpeg",
       video: "/assets/video/hero.mp4",
     },
     {
-      id: "site-prep",
-      label: "Site prep",
-      title: "Site prep & grading",
-      sub: "Clear, grade, and stage your lot before the next trade arrives.",
-      image: "/assets/images/gallery-02.jpeg",
+      id: "residential",
+      label: "Residential",
+      title: "Residential excavating",
+      sub: "Foundations, additions, drainage, and yard work — done carefully around homes, driveways, and landscaping in North Jersey.",
+      image: "/assets/images/service-excavation.jpeg",
+      video: "/assets/video/hero-alt.mp4",
+    },
+    {
+      id: "demolition",
+      label: "Demolition",
+      title: "Demolition & removal",
+      sub: "Tear-out, structure removal, and haul-off — site cleared and ready for what comes next.",
+      image: "/assets/images/service-hauling.jpeg",
+      video: "/assets/video/hero.mp4",
+    },
+    {
+      id: "snow",
+      label: "Snow plowing",
+      title: "Commercial snow plowing",
+      sub: "Keep your lot, storefront, or commercial property clear all winter — reliable coverage when the forecast turns.",
+      image: "/assets/images/hero-truck.jpeg",
       video: "/assets/video/hero-alt.mp4",
     },
   ];
@@ -54,7 +54,7 @@
   const heroSub = document.querySelector("[data-hero-sub]");
   const tabs = document.querySelectorAll("[data-service-tab]");
 
-  let activeId = "excavation";
+  let activeId = "sewer-mains";
 
   function setService(id) {
     const svc = services.find((s) => s.id === id);

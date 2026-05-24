@@ -512,8 +512,43 @@ button {
   color: rgba(255, 255, 255, 0.78);
 }
 
-.service-card__link:hover {
-  color: var(--white);
+.explainer {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--card);
+}
+
+.explainer h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.explainer p {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+.explainer ul {
+  margin: 1rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+
+.explainer li + li {
+  margin-top: 0.35rem;
+}
+
+.service-card__desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .experience {

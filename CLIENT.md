@@ -61,9 +61,14 @@ Saved for site build. Do not ship to production until Anthony approves copy.
 
 - Grey/silver cab · black dump bed · red accents (hubs, bumper, door lettering) · CAT yellow in action shots · chrome grille
 
-## Still needed (when we design)
+## Services (confirmed)
 
-- Services list (excavation, grading, drainage, hauling, etc.)
+1. **Mains & sewer lines** — includes explainer content (what water mains, laterals, and sewer lines are)
+2. **Residential excavating**
+3. **Demolition & removal**
+4. **Commercial snow plowing**
+
+## Still needed (when we design)
 - Service area / counties
 - Hours
 - Email (if any)
