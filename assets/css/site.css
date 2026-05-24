@@ -66,61 +66,6 @@ button {
   top: 1rem;
 }
 
-.utility-bar {
-  background: var(--steel-deep);
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  overflow: hidden;
-  max-height: 3.5rem;
-  opacity: 1;
-  transition:
-    max-height 0.4s ease,
-    opacity 0.35s ease;
-}
-
-.utility-bar--hidden {
-  max-height: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.utility-bar-hit {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 14px;
-  z-index: 60;
-  pointer-events: none;
-}
-
-.utility-bar-hit.is-active {
-  pointer-events: auto;
-  cursor: default;
-}
-
-.utility-bar__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 0.55rem 1.25rem;
-}
-
-.utility-bar__nav {
-  display: none;
-  gap: 1.25rem;
-}
-
-.utility-bar__nav a:hover {
-  color: var(--white);
-}
-
 .site-header {
   position: sticky;
   top: 0;
