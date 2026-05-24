@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v26";
+  const SITE_VERSION = "v27";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -81,7 +81,7 @@
 
   let activeId = "sewer-mains";
   const ROTATE_MS = 4000;
-  const MAX_AUTO_ROTATIONS = services.length - 1;
+  const MAX_AUTO_ROTATIONS = services.length;
   let rotateTimer = null;
   let autoRotations = 0;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
