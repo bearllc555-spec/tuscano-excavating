@@ -728,36 +728,8 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 0.35rem;
   font: inherit;
-  background: #5a6270;
+  background: rgba(255, 255, 255, 0.06);
   color: var(--white);
-}
-
-.quote-form select option {
-  color: var(--ink);
-  background: #d8dce2;
-}
-
-.quote-form select:invalid {
-  color: rgba(255, 255, 255, 0.72);
-  background: #5a6270;
-}
-
-.quote-form select:valid {
-  color: var(--white);
-  background: #5a6270;
-}
-
-.quote-form input::placeholder,
-.quote-form textarea::placeholder {
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.quote-form input:-webkit-autofill,
-.quote-form input:-webkit-autofill:hover,
-.quote-form input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #5a6270 inset;
-  -webkit-text-fill-color: var(--white);
-  caret-color: var(--white);
 }
 
 .quote-form input:focus,
