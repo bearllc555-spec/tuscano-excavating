@@ -67,17 +67,25 @@ button {
 }
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
-  background: rgba(22, 26, 32, 0.88);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: background 0.25s ease, box-shadow 0.25s ease;
+  background: rgba(22, 26, 32, 0.12);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    background 0.35s ease,
+    backdrop-filter 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .site-header.is-scrolled {
-  background: rgba(22, 26, 32, 0.96);
+  background: rgba(22, 26, 32, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
 }
 
@@ -219,7 +227,7 @@ button {
   z-index: 2;
   max-width: 76rem;
   margin: 0 auto;
-  padding: 1rem 1.25rem 0;
+  padding: calc(var(--header-h) + 0.75rem) 1.25rem 0;
 }
 
 .hero__tabs {
@@ -730,6 +738,15 @@ button {
   font: inherit;
   background: rgba(255, 255, 255, 0.06);
   color: var(--white);
+}
+
+.quote-form select option {
+  color: var(--ink);
+  background: var(--card);
+}
+
+.quote-form select:invalid {
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .quote-form input:focus,

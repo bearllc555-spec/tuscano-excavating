@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v16";
+  const SITE_VERSION = "v18";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -16,11 +16,21 @@
   window.SITE_VERSION = SITE_VERSION;
 
   const header = document.querySelector("[data-header]");
-  const onScroll = () => {
-    header?.classList.toggle("is-scrolled", window.scrollY > 24);
+  const hero = document.querySelector(".hero");
+
+  const syncHeaderState = () => {
+    if (!header) return;
+    if (!hero) {
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
+      return;
+    }
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    header.classList.toggle("is-scrolled", heroBottom <= header.offsetHeight);
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+
+  window.addEventListener("scroll", syncHeaderState, { passive: true });
+  window.addEventListener("resize", syncHeaderState, { passive: true });
+  syncHeaderState();
 
   const services = [
     {
