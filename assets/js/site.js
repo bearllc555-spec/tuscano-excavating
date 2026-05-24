@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v20";
+  const SITE_VERSION = "v21";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -28,8 +28,14 @@
     header.classList.toggle("is-scrolled", heroBottom <= header.offsetHeight);
   };
 
-  window.addEventListener("scroll", syncHeaderState, { passive: true });
-  window.addEventListener("resize", syncHeaderState, { passive: true });
+  window.addEventListener("scroll", () => {
+    syncHeaderState();
+    syncRotation();
+  }, { passive: true });
+  window.addEventListener("resize", () => {
+    syncHeaderState();
+    syncRotation();
+  }, { passive: true });
   syncHeaderState();
 
   const services = [
@@ -76,12 +82,18 @@
   let activeId = "sewer-mains";
   const ROTATE_MS = 4000;
   let rotateTimer = null;
-  let heroInView = true;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function getNextServiceId(currentId) {
     const idx = services.findIndex((s) => s.id === currentId);
     return services[(idx + 1) % services.length].id;
+  }
+
+  function shouldRotate() {
+    if (reduceMotion || document.hidden) return false;
+    if (!hero) return true;
+    const rect = hero.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight;
   }
 
   function stopRotation() {
@@ -90,12 +102,26 @@
   }
 
   function scheduleRotation() {
-    if (reduceMotion || document.hidden || !heroInView) return;
     stopRotation();
+    if (!shouldRotate()) return;
+
     rotateTimer = window.setTimeout(() => {
+      rotateTimer = null;
+      if (!shouldRotate()) {
+        scheduleRotation();
+        return;
+      }
       setService(getNextServiceId(activeId));
       scheduleRotation();
     }, ROTATE_MS);
+  }
+
+  function syncRotation() {
+    if (shouldRotate()) {
+      if (!rotateTimer) scheduleRotation();
+    } else {
+      stopRotation();
+    }
   }
 
   function setService(id) {
@@ -138,22 +164,7 @@
   setService(activeId);
   scheduleRotation();
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopRotation();
-    else scheduleRotation();
-  });
-
-  if (hero && "IntersectionObserver" in window) {
-    const heroIo = new IntersectionObserver(
-      ([entry]) => {
-        heroInView = entry.isIntersecting;
-        if (heroInView) scheduleRotation();
-        else stopRotation();
-      },
-      { threshold: 0.2 }
-    );
-    heroIo.observe(hero);
-  }
+  document.addEventListener("visibilitychange", syncRotation);
 
   const revealEls = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window) {
