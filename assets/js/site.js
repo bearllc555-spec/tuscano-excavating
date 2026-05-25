@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v39";
+  const SITE_VERSION = "v40";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -28,14 +28,8 @@
     header.classList.toggle("is-scrolled", heroBottom <= header.offsetHeight);
   };
 
-  window.addEventListener("scroll", () => {
-    syncHeaderState();
-    syncRotation();
-  }, { passive: true });
-  window.addEventListener("resize", () => {
-    syncHeaderState();
-    syncRotation();
-  }, { passive: true });
+  window.addEventListener("scroll", syncHeaderState, { passive: true });
+  window.addEventListener("resize", syncHeaderState, { passive: true });
   syncHeaderState();
 
   const services = [
@@ -46,7 +40,6 @@
       sub: "Water mains and sewer laterals run underground from the street to your property. We excavate for repairs, replacements, and new hookups.",
       image: "/assets/images/sewer-lines.jpeg",
       video: "/assets/video/hero.mp4",
-      durationMs: 7000,
     },
     {
       id: "residential",
@@ -55,7 +48,6 @@
       sub: "Foundations, additions, drainage, and yard work — done carefully around homes, driveways, and landscaping in North Jersey.",
       image: "/assets/images/residential-excavating-01.png",
       video: "/assets/video/residential-excavating-03.mp4",
-      durationMs: 7000,
     },
     {
       id: "demolition",
@@ -64,7 +56,6 @@
       sub: "Tear-out, structure removal, and haul-off — site cleared and ready for what comes next.",
       image: "/assets/images/demolition-01.png",
       video: "/assets/video/residential-demolition-removal-02.mp4",
-      durationMs: 7000,
     },
     {
       id: "snow",
@@ -73,7 +64,6 @@
       sub: "Keep your lot, storefront, or commercial property clear all winter — reliable coverage when the forecast turns.",
       image: "/assets/images/snow-removal-02.png",
       video: "/assets/video/snow-plowing.mp4",
-      durationMs: 7000,
     },
   ];
 
@@ -84,73 +74,6 @@
   const tabs = document.querySelectorAll("[data-service-tab]");
 
   let activeId = "sewer-mains";
-  const DEFAULT_ROTATE_MS = 10000;
-  const MAX_AUTO_ROTATIONS = services.length;
-  let rotateTimer = null;
-  let autoRotations = 0;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function getNextServiceId(currentId) {
-    const idx = services.findIndex((s) => s.id === currentId);
-    return services[(idx + 1) % services.length].id;
-  }
-
-  function getRotateMs(id) {
-    const svc = services.find((s) => s.id === id);
-    return svc?.durationMs ?? DEFAULT_ROTATE_MS;
-  }
-
-  function autoRotationDone() {
-    return autoRotations >= MAX_AUTO_ROTATIONS;
-  }
-
-  function shouldRotate() {
-    if (reduceMotion || document.hidden) return false;
-    if (!hero) return true;
-    const rect = hero.getBoundingClientRect();
-    return rect.bottom > 0 && rect.top < window.innerHeight;
-  }
-
-  function stopRotation() {
-    window.clearTimeout(rotateTimer);
-    rotateTimer = null;
-  }
-
-  function scheduleRotation() {
-    stopRotation();
-    if (!shouldRotate() || autoRotationDone()) return;
-
-    rotateTimer = window.setTimeout(() => {
-      rotateTimer = null;
-      if (!shouldRotate()) {
-        if (!autoRotationDone()) scheduleRotation();
-        return;
-      }
-      if (autoRotationDone()) return;
-
-      setService(getNextServiceId(activeId));
-      autoRotations += 1;
-
-      if (autoRotationDone()) {
-        stopRotation();
-        return;
-      }
-
-      scheduleRotation();
-    }, getRotateMs(activeId));
-  }
-
-  function syncRotation() {
-    if (autoRotationDone()) {
-      stopRotation();
-      return;
-    }
-    if (shouldRotate()) {
-      if (!rotateTimer) scheduleRotation();
-    } else {
-      stopRotation();
-    }
-  }
 
   function setService(id) {
     const svc = services.find((s) => s.id === id);
@@ -185,14 +108,10 @@
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       setService(tab.dataset.serviceTab);
-      if (!autoRotationDone()) scheduleRotation();
     });
   });
 
   setService(activeId);
-  scheduleRotation();
-
-  document.addEventListener("visibilitychange", syncRotation);
 
   const revealEls = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window) {
