@@ -42,7 +42,9 @@ Saved for site build. Do not ship to production until Anthony approves copy.
 | `hero-dusk-load.jpeg` | `002-frank-tucano-truck.jpeg` | Video poster |
 | `truck-portrait.jpeg` | `009-frank-tucano-truck.jpeg` | Gallery |
 | `truck-industrial-yard.png` | `Gemini_Generated_Image_*` | Spare / future use |
-| `hero.mp4` | `Frank-Tuncano-001.mp4` | Hero video (excavation tabs) |
+| `hero.mp4` | `Frank-Tuncano-001.mp4` | Hero video (sewer & mains tab) |
+| `residential-excavating-03.mp4` | `residential-excavating 03.mp4` | Hero video (residential tab) |
+| `residential-demolition-removal-02.mp4` | `residential-demolition-removal-02.mp4` | Hero video (demolition tab) |
 | `snow-plowing.mp4` | `Snowplowing-Frank-Tuncano-002.mp4` | Hero video (snow tab) |
 
 ### Brand colors (from truck)

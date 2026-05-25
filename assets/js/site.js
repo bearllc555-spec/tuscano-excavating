@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v35";
+  const SITE_VERSION = "v36";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -53,7 +53,7 @@
       title: "Residential excavating",
       sub: "Foundations, additions, drainage, and yard work — done carefully around homes, driveways, and landscaping in North Jersey.",
       image: "/assets/images/residential-excavating-01.png",
-      video: "/assets/video/hero.mp4",
+      video: "/assets/video/residential-excavating-03.mp4",
     },
     {
       id: "demolition",
@@ -61,7 +61,7 @@
       title: "Demolition & removal",
       sub: "Tear-out, structure removal, and haul-off — site cleared and ready for what comes next.",
       image: "/assets/images/demolition-01.png",
-      video: "/assets/video/hero.mp4",
+      video: "/assets/video/residential-demolition-removal-02.mp4",
     },
     {
       id: "snow",
