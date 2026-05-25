@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v38";
+  const SITE_VERSION = "v39";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -64,7 +64,7 @@
       sub: "Tear-out, structure removal, and haul-off — site cleared and ready for what comes next.",
       image: "/assets/images/demolition-01.png",
       video: "/assets/video/residential-demolition-removal-02.mp4",
-      durationMs: 10000,
+      durationMs: 7000,
     },
     {
       id: "snow",
@@ -73,7 +73,7 @@
       sub: "Keep your lot, storefront, or commercial property clear all winter — reliable coverage when the forecast turns.",
       image: "/assets/images/snow-removal-02.png",
       video: "/assets/video/snow-plowing.mp4",
-      durationMs: 10000,
+      durationMs: 7000,
     },
   ];
 
