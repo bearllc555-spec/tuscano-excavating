@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v45";
+  const SITE_VERSION = "v46";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
