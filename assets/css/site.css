@@ -232,7 +232,7 @@ button {
 
 .header-cta__phone {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-size: clamp(1.5rem, 3.5vw, 2.05rem);
   font-weight: 800;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -277,7 +277,7 @@ button {
   }
 
   .header-cta__phone {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
   }
 
   .header-cta__contact {
