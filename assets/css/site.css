@@ -130,7 +130,7 @@ button {
 
 .site-header .brand__loc {
   margin-top: 0.05rem;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   letter-spacing: 0.14em;
 }
 
@@ -275,7 +275,7 @@ button {
   }
 
   .site-header .brand__loc {
-    font-size: 0.56rem;
+    font-size: 0.62rem;
     letter-spacing: 0.12em;
   }
 
@@ -313,6 +313,10 @@ button {
 
   .brand__trade {
     font-size: 0.72rem;
+  }
+
+  .site-header .brand__loc {
+    font-size: 0.52rem;
   }
 }
 
