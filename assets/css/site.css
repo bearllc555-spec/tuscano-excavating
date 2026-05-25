@@ -155,13 +155,23 @@ button {
 
 .demo-credit {
   position: fixed;
+  left: auto;
+  top: auto;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 60;
+  z-index: 9999;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
   color: rgba(255, 255, 255, 0.45);
+  font-family: var(--font-body);
   font-size: 0.72rem;
-  font-weight: 400;
+  font-weight: normal;
+  font-style: normal;
   letter-spacing: normal;
+  line-height: 1.4;
   text-transform: none;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -169,6 +179,7 @@ button {
 
 .demo-credit:hover {
   color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
 }
 
 .header-cta {
