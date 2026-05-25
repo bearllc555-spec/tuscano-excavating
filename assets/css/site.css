@@ -447,10 +447,12 @@ button {
   display: grid;
   gap: 1rem;
   margin-top: 2rem;
+  overflow: visible;
 }
 
 .service-card {
   position: relative;
+  z-index: 1;
   min-height: 18rem;
   overflow: hidden;
   border-radius: 0.65rem;
@@ -458,26 +460,50 @@ button {
   background: var(--steel-deep);
 }
 
+.service-card:hover,
+.service-card:focus-within {
+  z-index: 40;
+  overflow: visible;
+}
+
 .service-card img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s ease;
+  z-index: 0;
+  transform-origin: center center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-.service-card:hover img {
-  transform: scale(1.05);
+@media (prefers-reduced-motion: no-preference) {
+  .service-card:hover img,
+  .service-card:focus-within img {
+    transform: scale(3);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+    z-index: 3;
+  }
 }
 
 .service-card__shade {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(180deg, transparent 25%, rgba(12, 14, 18, 0.88) 100%);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.service-card:hover .service-card__shade,
+.service-card:focus-within .service-card__shade {
+  opacity: 0.35;
 }
 
 .service-card__body {
   position: absolute;
   inset: auto 0 0 0;
+  z-index: 2;
   padding: 1.25rem;
   color: var(--white);
 }
