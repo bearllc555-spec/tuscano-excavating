@@ -480,7 +480,7 @@ button {
 @media (prefers-reduced-motion: no-preference) {
   .service-card:hover img,
   .service-card:focus-within img {
-    transform: scale(3);
+    transform: scale(2);
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
     z-index: 3;
   }
