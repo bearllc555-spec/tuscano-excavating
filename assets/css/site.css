@@ -461,7 +461,7 @@ button {
 }
 
 .service-card:hover,
-.service-card:focus-within {
+.service-card.is-expanded {
   z-index: 40;
   overflow: visible;
 }
@@ -477,12 +477,25 @@ button {
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .service-card:hover img,
-  .service-card:focus-within img {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-card:hover img {
     transform: scale(2);
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
     z-index: 3;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .service-card img {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .service-card.is-expanded img {
+      transform: scale(2);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+      z-index: 3;
+    }
   }
 }
 
