@@ -217,7 +217,7 @@ button {
 .header-cta__actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 1rem;
   flex-shrink: 0;
 }
 
