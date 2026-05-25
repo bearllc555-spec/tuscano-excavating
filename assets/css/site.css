@@ -142,6 +142,15 @@ button {
   color: rgba(255, 255, 255, 0.58);
 }
 
+.brand__trade {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
 .version-pill {
   flex-shrink: 0;
   font-size: 0.62rem;
@@ -250,12 +259,12 @@ button {
     padding-inline: 1rem;
   }
 
-  .brand__loc {
-    display: none;
-  }
-
   .brand__name {
     font-size: 1.05rem;
+  }
+
+  .brand__trade {
+    font-size: 0.82rem;
   }
 
   .header-cta {
@@ -286,8 +295,12 @@ button {
 }
 
 @media (max-width: 380px) {
-  .brand__text {
-    display: none;
+  .brand__name {
+    font-size: 0.95rem;
+  }
+
+  .brand__trade {
+    font-size: 0.72rem;
   }
 }
 
