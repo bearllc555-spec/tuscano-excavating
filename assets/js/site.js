@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v37";
+  const SITE_VERSION = "v38";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -46,6 +46,7 @@
       sub: "Water mains and sewer laterals run underground from the street to your property. We excavate for repairs, replacements, and new hookups.",
       image: "/assets/images/sewer-lines.jpeg",
       video: "/assets/video/hero.mp4",
+      durationMs: 7000,
     },
     {
       id: "residential",
@@ -54,6 +55,7 @@
       sub: "Foundations, additions, drainage, and yard work — done carefully around homes, driveways, and landscaping in North Jersey.",
       image: "/assets/images/residential-excavating-01.png",
       video: "/assets/video/residential-excavating-03.mp4",
+      durationMs: 7000,
     },
     {
       id: "demolition",
@@ -62,6 +64,7 @@
       sub: "Tear-out, structure removal, and haul-off — site cleared and ready for what comes next.",
       image: "/assets/images/demolition-01.png",
       video: "/assets/video/residential-demolition-removal-02.mp4",
+      durationMs: 10000,
     },
     {
       id: "snow",
@@ -70,6 +73,7 @@
       sub: "Keep your lot, storefront, or commercial property clear all winter — reliable coverage when the forecast turns.",
       image: "/assets/images/snow-removal-02.png",
       video: "/assets/video/snow-plowing.mp4",
+      durationMs: 10000,
     },
   ];
 
@@ -80,7 +84,7 @@
   const tabs = document.querySelectorAll("[data-service-tab]");
 
   let activeId = "sewer-mains";
-  const ROTATE_MS = 10000;
+  const DEFAULT_ROTATE_MS = 10000;
   const MAX_AUTO_ROTATIONS = services.length;
   let rotateTimer = null;
   let autoRotations = 0;
@@ -89,6 +93,11 @@
   function getNextServiceId(currentId) {
     const idx = services.findIndex((s) => s.id === currentId);
     return services[(idx + 1) % services.length].id;
+  }
+
+  function getRotateMs(id) {
+    const svc = services.find((s) => s.id === id);
+    return svc?.durationMs ?? DEFAULT_ROTATE_MS;
   }
 
   function autoRotationDone() {
@@ -128,7 +137,7 @@
       }
 
       scheduleRotation();
-    }, ROTATE_MS);
+    }, getRotateMs(activeId));
   }
 
   function syncRotation() {
