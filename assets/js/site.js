@@ -1,5 +1,5 @@
 (function () {
-  const SITE_VERSION = "v30";
+  const SITE_VERSION = "v31";
 
   /** Format partial or full US phone input as (XXX) XXX-XXXX */
   function formatPhoneInput(raw) {
@@ -316,5 +316,34 @@
   quoteForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     window.location.href = "tel:+19732566497";
+  });
+
+  const serviceCards = document.querySelectorAll(".service-card");
+  const touchZoomQuery = window.matchMedia("(hover: none), (pointer: coarse)");
+
+  function collapseServiceCards(except) {
+    serviceCards.forEach((card) => {
+      if (card !== except) card.classList.remove("is-expanded");
+    });
+  }
+
+  serviceCards.forEach((card) => {
+    const img = card.querySelector("img");
+    if (!img) return;
+
+    img.addEventListener("click", (event) => {
+      if (!touchZoomQuery.matches) return;
+
+      event.preventDefault();
+      const expanded = card.classList.contains("is-expanded");
+      collapseServiceCards();
+      if (!expanded) card.classList.add("is-expanded");
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!touchZoomQuery.matches) return;
+    if (event.target.closest(".service-card img")) return;
+    collapseServiceCards();
   });
 })();

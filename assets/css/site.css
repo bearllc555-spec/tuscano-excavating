@@ -153,6 +153,31 @@ button {
   padding: 0.12rem 0.42rem;
 }
 
+.demo-credit {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(22, 26, 32, 0.92);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.demo-credit:hover {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
 .header-cta {
   display: flex;
   align-items: center;
@@ -509,7 +534,7 @@ button {
 }
 
 .service-card:hover .service-card__shade,
-.service-card:focus-within .service-card__shade {
+.service-card.is-expanded .service-card__shade {
   opacity: 0.35;
 }
 
